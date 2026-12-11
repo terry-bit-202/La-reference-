@@ -9,6 +9,18 @@ service cloud.firestore {
     function bossExists() { return exists(/databases/$(database)/documents/public/info); }
     function signed() { return request.resource.data.by == request.auth.uid && request.resource.data.ts == request.time; }
 
+    // Contrôle du contenu d'une écriture du journal (empêche montants négatifs, types inconnus, etc.)
+    function d() { return request.resource.data; }
+    function money(x) { return x is number && x >= 0 && x < 1000000000; }
+    function okLedger() {
+      return d().type in ['job','pay','status','credit','void','expense','oldpay','bankdep','expvoid']
+        && (d().type != 'pay' || (d().jid is string
+              && (money(d().amt) || (boss() && d().k == 'refund' && d().amt is number && d().amt < 0))))
+        && (!(d().type in ['expense','oldpay','bankdep']) || money(d().amt))
+        && (d().type != 'status' || d().s in ['recv','wash','ready','done'])
+        && (d().type != 'job' || (d().jid is string && d().items is list && d().items.size() < 100));
+    }
+
     // Nom de la blanchisserie lisible avant connexion
     match /public/info {
       allow read: if true;
@@ -37,7 +49,7 @@ service cloud.firestore {
     match /branches/{br}/ledger/{id} {
       allow read: if inBranch(br);
       // AJOUT seulement : jamais de modification ni de suppression. L'annulation est réservée au patron.
-      allow create: if inBranch(br) && signed() && (!(request.resource.data.type in ['void','expvoid']) || boss());
+      allow create: if inBranch(br) && signed() && okLedger() && (!(request.resource.data.type in ['void','expvoid']) || boss());
       allow update, delete: if false;
     }
     match /branches/{br}/admin/{id} {
