@@ -72,6 +72,11 @@ LIMITES DU PLAN GRATUIT (Firebase Spark)
  - Chaque téléphone charge les 45 derniers jours (réglable : HISTORY_DAYS dans firebase-config.js).
  - Sauvegarde : Plus -> Réglages -> "Télécharger une sauvegarde".
 
+MISE À JOUR DE L'APPLICATION
+ - Après chaque nouvelle version : changez le nom de version dans sw.js (lr-online-v11 -> v12...).
+ - Si firestore.rules a changé : Firestore Database -> Règles -> collez le nouveau contenu -> Publier.
+   (Version actuelle : les montants négatifs ou invalides sont refusés, sauf remboursement par le patron.)
+
 MOT DE PASSE OUBLIÉ
  - Écran de connexion -> "Mot de passe oublié ?" (entrez l'email d'abord) ou
    patron : Plus -> Employés -> bouton "Mot de passe" envoie un email de réinitialisation.
