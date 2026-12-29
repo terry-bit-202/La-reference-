@@ -20,13 +20,13 @@ type Mode = 'in' | 'up' | 'forgot';
 function Frame({ children }: { children: React.ReactNode }) {
   const { t } = useI18n();
   return <div className="grid min-h-dvh lg:grid-cols-[1.1fr_1fr]">
-    <section className="flex flex-col justify-between gap-8 bg-[#1f4a38] px-6 py-8 text-[#fbf7ec] sm:px-12 lg:py-12">
+    <section className="flex flex-col justify-between gap-5 bg-[#1f4a38] px-5 py-5 text-[#fbf7ec] sm:gap-8 sm:px-12 sm:py-8 lg:py-12">
       <p className="flex items-center gap-3 font-(family-name:--font-read) text-xl font-semibold"><Logo className="size-10 rounded-lg ring-1 ring-white/25" />{t('app')}</p>
-      <div className="max-w-xl"><h1 className="text-3xl sm:text-5xl sm:leading-tight">{t('auth.welcome')}</h1><p className="mt-4 text-lg text-[#dfe8dc]">{t('auth.sub')}</p>
+      <div className="max-w-xl"><h1 className="text-2xl sm:text-5xl sm:leading-tight">{t('auth.welcome')}</h1><p className="mt-2 text-[#dfe8dc] sm:mt-4 sm:text-lg">{t('auth.sub')}</p>
         <ul className="mt-8 hidden gap-4 sm:grid">{([[BookOpenText, 'auth.p1'], [NotebookPen, 'auth.p2'], [BellRing, 'auth.p3']] as const).map(([I, k]) => <li key={k} className="flex items-center gap-3"><I className="size-5 shrink-0 text-[#e4c376]" aria-hidden />{t(k)}</li>)}</ul></div>
       <p className="hidden font-(family-name:--font-read) italic text-[#e4c376] sm:block">{t('tagline')}</p>
     </section>
-    <section className="flex flex-col px-5 py-6 sm:px-12"><LangSelect className="self-end" /><div className="mx-auto my-auto w-full max-w-sm py-8">{children}</div></section></div>;
+    <section className="flex flex-col px-5 py-4 sm:px-12 sm:py-6"><LangSelect className="self-end" /><div className="mx-auto my-auto w-full max-w-sm py-4 sm:py-8">{children}</div></section></div>;
 }
 
 export function Setup() {

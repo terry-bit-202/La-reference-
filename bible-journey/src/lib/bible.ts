@@ -62,13 +62,17 @@ export async function searchBible(tr: string, q: string, signal: AbortSignal, ma
   const words = fold(q).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
   if (!words.length) return { hits: [], total: 0 };
   const books = await Promise.all(BOOK_IDS.map((b) => loadBook(tr, b)));
-  const hits: Hit[] = []; let total = 0;
+  const phrase = words.join(' '), exact: Hit[] = [], hits: Hit[] = []; let total = 0;
   for (let i = 0; i < books.length; i++) {
     if (i % 8 === 0) { await new Promise((r) => setTimeout(r)); if (signal.aborted) throw new DOMException('', 'AbortError'); }
     books[i].forEach((ch, c) => ch.forEach((text, v) => {
       const f = fold(text);
-      if (words.every((w) => f.includes(w))) { total++; if (hits.length < max) hits.push({ ref: `${BOOK_IDS[i]} ${c + 1}:${v + 1}`, text }); }
+      if (words.every((w) => f.includes(w))) {
+        // Verses with the words side by side come first.
+        const list = words.length > 1 && ` ${f.replace(/[^\p{L}\p{N}]+/gu, ' ')}`.includes(` ${phrase}`) ? exact : hits;
+        total++; if (list.length < max) list.push({ ref: `${BOOK_IDS[i]} ${c + 1}:${v + 1}`, text });
+      }
     }));
   }
-  return { hits, total };
+  return { hits: [...exact, ...hits].slice(0, max), total };
 }

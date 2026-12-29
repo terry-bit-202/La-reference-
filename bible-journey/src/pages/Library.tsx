@@ -19,7 +19,7 @@ export default function Library() {
   useEffect(() => setText(q), [q]);
   const ref = q ? typedRef(q, lang) : null, books = q ? matchBooks(q, lang) : [];
   const s = useQuery({ queryKey: ['search', translation, q], enabled: q.trim().length > 1, staleTime: Infinity, retry: 1, queryFn: ({ signal }) => searchBible(translation, q, signal) });
-  const submit = (e: FormEvent) => { e.preventDefault(); setSp(text.trim() ? { q: text.trim() } : {}); };
+  const nav = useNavigate(), submit = (e: FormEvent) => { e.preventDefault(); const exact = typedRef(text.trim(), lang); if (exact) nav(refPath(exact)); else setSp(text.trim() ? { q: text.trim() } : {}); };
   return <Page title={t('b.title')} sub={bible?.name} wide>
     <form onSubmit={submit} role="search" className="mb-7 max-w-2xl"><label className="label" htmlFor="find">{t('b.find')}</label><div className="flex gap-2"><input id="find" type="search" className="field" value={text} onChange={(e) => setText(e.target.value)} placeholder={t('b.findHint')} /><button className="btn-main shrink-0" aria-label={t('search')}><Search className="size-5" aria-hidden /></button></div></form>
     {q ? <div>

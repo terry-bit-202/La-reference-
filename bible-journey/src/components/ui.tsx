@@ -45,5 +45,5 @@ export const useToast = () => useContext(Toast);
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [list, set] = useState<{ id: number; m: string }[]>([]), n = useRef(0);
   const show = useCallback((m: string) => { const id = ++n.current; set((l) => [...l.slice(-2), { id, m }]); setTimeout(() => set((l) => l.filter((x) => x.id !== id)), 5000); }, []);
-  return <Toast.Provider value={show}>{children}<div aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-24 z-50 flex flex-col items-center gap-2 lg:bottom-8">{list.map((x) => <p key={x.id} className="max-w-md rounded-xl bg-[#18243a] px-5 py-3 font-medium text-[#f8f3e7] shadow-lg">{x.m}</p>)}</div></Toast.Provider>;
+  return <Toast.Provider value={show}>{children}<div aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-24 z-50 flex flex-col items-center gap-2 lg:bottom-8">{list.map((x) => <p key={x.id} className="max-w-md rounded-xl bg-[#18243a] px-5 py-3 font-medium text-[#f8f3e7] shadow-lg dark:bg-[#f8f3e7] dark:text-[#18243a]">{x.m}</p>)}</div></Toast.Provider>;
 }

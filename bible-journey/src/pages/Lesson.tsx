@@ -17,22 +17,24 @@ const STEPS: [Key, number][] = [['l.read', 5], ['l.understand', 10], ['l.learn',
 
 /** Counts study time, saves it every 20 seconds and whenever the page is left, and pauses while the page is hidden. */
 function useLessonTimer(day: number, step: number, start: number, onSaved: (r: Progress) => void) {
-  const [spent, setSpent] = useState(start), [paused, setPaused] = useState(false);
-  const unsaved = useRef(0), stepRef = useRef(step), saved = useRef(onSaved);
+  // Seconds not yet confirmed by the server are also kept on the device, so closing the page loses nothing.
+  const { session } = useSession(), key = `bj-time-${session!.user.id}-${day}`, [kept] = useState(() => Number(localStorage.getItem(key)) || 0);
+  const [spent, setSpent] = useState(start + kept), [paused, setPaused] = useState(false);
+  const unsaved = useRef(kept), stepRef = useRef(step), saved = useRef(onSaved);
   stepRef.current = step; saved.current = onSaved;
   const save = useCallback(async () => {
-    const s = Math.round(unsaved.current); unsaved.current = 0;
-    try { saved.current(await ok(db.rpc('save_lesson', { p_day: day, p_step: stepRef.current, p_seconds: Math.min(s, 300) })) as Progress); } catch { unsaved.current += s; }
-  }, [day]);
+    const s = Math.min(Math.round(unsaved.current), 300); unsaved.current -= s;
+    try { saved.current(await ok(db.rpc('save_lesson', { p_day: day, p_step: stepRef.current, p_seconds: s })) as Progress); if (unsaved.current > 1) localStorage.setItem(key, String(unsaved.current)); else localStorage.removeItem(key); } catch { unsaved.current += s; }
+  }, [day, key]);
   useEffect(() => { void save(); }, [step, save]);
   useEffect(() => {
     if (paused) { void save(); return; }
     let last = performance.now();
-    const tick = setInterval(() => { const now = performance.now(), d = (now - last) / 1000; last = now; if (document.visibilityState === 'visible' && d < 5) { unsaved.current += d; setSpent((x) => x + d); } }, 1000);
+    const tick = setInterval(() => { const now = performance.now(), d = (now - last) / 1000; last = now; if (document.visibilityState === 'visible' && d < 5) { unsaved.current += d; localStorage.setItem(key, String(unsaved.current)); setSpent((x) => x + d); } }, 1000);
     const sync = setInterval(save, 20000), hide = () => { if (document.visibilityState === 'hidden') void save(); };
     document.addEventListener('visibilitychange', hide);
     return () => { clearInterval(tick); clearInterval(sync); document.removeEventListener('visibilitychange', hide); };
-  }, [paused, save]);
+  }, [paused, save, key]);
   useEffect(() => () => { void save(); }, [save]);
   return { left: LESSON_SECONDS - spent, paused, setPaused, save };
 }
