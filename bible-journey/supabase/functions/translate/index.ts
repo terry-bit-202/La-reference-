@@ -17,7 +17,7 @@ const LANGUAGES: Record<string, string> = {
   rn: "Kirundi (Ikirundi, as written in Burundi). Use Kirundi vocabulary, spelling and grammar only, never Kinyarwanda forms. Use the book names, personal names and terms of the Kirundi Bible (Bibiliya Yera)",
   rw: "Kinyarwanda (as written in Rwanda). Use Kinyarwanda vocabulary, spelling and grammar only, never Kirundi forms. Use the book names, personal names and terms of the Kinyarwanda Bible (Bibiliya Yera)",
   sw: "standard Swahili (Kiswahili sanifu). Use the names and terms of the Swahili Union Version",
-  de: "German. Use the names and terms of the Luther Bible, and address the reader as „du“",
+  de: "German. Use the names and terms of the Luther Bible, and address the reader politely as „Sie“",
   ar: "Modern Standard Arabic. Use the names and terms of the Van Dyck Bible",
 };
 const TABLES = { lesson: ["lesson_content", "day"], exam: ["exam_content", "book_id"], book: ["book_content", "book_id"] } as const;

@@ -167,7 +167,7 @@ QM: What trains us to live a godly life? | The grace of God | Fear | Money | Pun
 TK: God saved us because of his mercy. | T >> See Titus 3:5.
 TM: We are saved by good things we have done. | F >> “Not by works of righteousness” (Titus 3:5).
 QA: How should we treat everyone, according to 3:2? | Gently and humbly | With suspicion | Harshly | According to their wealth >> See Titus 3:2.
-SM: Why should we be patient with people who still live foolishly? | we,ourselves,once,also,too,foolish,mercy | 1 | Because we ourselves were once foolish, and God showed us mercy. >> See Titus 3:3-5.
+SM: Why should we be patient with people who still live foolishly? | ourselves,once,we too,we also,we were,mercy,patient with us | 1 | Because we ourselves were once foolish, and God showed us mercy. >> See Titus 3:3-5.
 =PHM
 QP: Who was Onesimus? | A runaway slave who became a Christian | A Roman governor | A brother of Paul | A priest >> See Philemon 10-16.
 QP: To whom did Onesimus belong? | Philemon | Titus | Nero | Barnabas >> See Philemon 1 and 16.
@@ -197,7 +197,7 @@ QM: What is faith without works? | Dead | Perfect | Enough | Stronger >> See Jam
 TK: Pure religion includes caring for widows and orphans. | T >> See James 1:27.
 TM: Rich people should be given better places in church. | F >> James forbids favouritism (James 2:1-9).
 QA: How should you behave in a difficult conversation? | Quick to listen, slow to speak, slow to anger | Quick to answer | Loud and firm | Silent and angry >> See James 1:19.
-SM: Do James and Paul contradict each other? Explain briefly. | no,not/faith/works,deeds,action,do | 2 | No: we are saved through faith, and real faith shows itself in works. >> See James 2:14-26 and Ephesians 2:8-10.
+SM: Do James and Paul contradict each other? Explain briefly. | faith/works,deeds,action | 2 | No: we are saved through faith, and real faith shows itself in works. >> See James 2:14-26 and Ephesians 2:8-10.
 =1PE
 QP: What had Peter once done out of fear? | Denied Jesus | Sold Jesus | Stoned Stephen | Burned a book >> And yet Jesus restored him.
 QP: Whom does Peter call living stones? | The believers | The temple walls | The apostles only | The angels >> See 1 Peter 2:5.
@@ -206,7 +206,7 @@ QM: Why may we cast our worries on God? | He cares for us | They are not real | 
 TK: The readers suffered because of their faith. | T >> See 1 Peter 4:12-16.
 TM: Shepherds of the church should rule like lords. | F >> They should be examples (1 Peter 5:3).
 QA: Someone asks why you have hope. How should you answer? | Ready, gently and with respect | Angrily | Not at all | With a lie >> See 1 Peter 3:15.
-SM: What does Peter call God’s people in 2:9? | chosen,royal,priest,holy,nation,own,possession | 1 | A chosen race, a royal priesthood, a holy nation, God’s own people. >> See 1 Peter 2:9.
+SM: What does Peter call God’s people in 2:9? | chosen,royal,priest,holy,nation,possession,people for | 1 | A chosen race, a royal priesthood, a holy nation, God’s own people. >> See 1 Peter 2:9.
 =2PE
 QP: Whom does Peter call “our beloved brother”? | Paul | Judas | Nicodemus | Pilate >> See 2 Peter 3:15.
 QP: Who are described in chapter 2? | False teachers | Good shepherds | The twelve tribes | The angels at the tomb >> See 2 Peter 2:1.

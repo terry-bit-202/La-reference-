@@ -132,7 +132,7 @@ end $$;
 create function public.submit_exam(p_book text, p_lang text, p_answers jsonb) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare uid uuid := private.require_user(); e public.exam_content; q jsonb; a jsonb; ok boolean; hits int; n int := 0; good int := 0;
-  res jsonb := '[]'; sc int; said text; att uuid;
+  res jsonb := '[]'; sc int; said text; starts text; att uuid;
 begin
   if not private.exam_open(uid, p_book) then raise exception 'exam_locked' using errcode = 'P0001'; end if;
   if jsonb_typeof(p_answers) is distinct from 'object' or length(p_answers::text) > 40000 then raise exception 'bad_answers' using errcode = '22023'; end if;
@@ -142,10 +142,14 @@ begin
     a := p_answers -> (q->>'id'); ok := false;
     if q->>'type' = 'short' then
       said := private.norm(a #>> '{}');
+      -- In English and French a keyword must begin a word ("he" is not in "the"). The other languages
+      -- put prefixes in front of words or join words together, so there it may stand anywhere.
+      starts := case when e.lang in ('en','fr') then ' ' else '' end;
+      if starts <> '' then said := ' ' || btrim(regexp_replace(said, '[^[:alnum:]]+', ' ', 'g')); end if;
       -- Each keyword group is a list of accepted word-beginnings; enough groups must appear.
       select count(*) into hits from jsonb_array_elements(q->'keywords') g
-      where exists (select 1 from jsonb_array_elements_text(g) k where strpos(said, private.norm(k)) > 0);
-      ok := said <> '' and hits >= coalesce((q->>'need')::int, 1);
+      where exists (select 1 from jsonb_array_elements_text(g) k where strpos(said, starts || private.norm(k)) > 0);
+      ok := btrim(said) <> '' and hits >= coalesce((q->>'need')::int, 1);
     else ok := a is not null and a = q->'answer';
     end if;
     n := n + 1; if ok then good := good + 1; end if;

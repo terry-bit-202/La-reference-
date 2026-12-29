@@ -33,7 +33,8 @@ type Note = { user_id: string; kind: string; title: string; body: string; lang: 
 async function deliver(notes: Note[]) {
   if (!notes.length) return { sent: 0, removed: 0, failed: 0 };
   const k = await keys();
-  const subject = Deno.env.get("PUSH_CONTACT") ?? url;
+  // Push services want a contact address; a local test server has only an http address.
+  const subject = Deno.env.get("PUSH_CONTACT") ?? (url.startsWith("https:") ? url : "https://localhost");
   const { data: subs } = await db.from("push_subscriptions").select("*").in("user_id", [...new Set(notes.map((n) => n.user_id))]);
   const jobs = notes.flatMap((n) => (subs ?? []).filter((s) => s.user_id === n.user_id).map((s) => ({ n, s })));
   let sent = 0, removed = 0, failed = 0;
@@ -43,8 +44,12 @@ async function deliver(notes: Note[]) {
       const payload = JSON.stringify({ title: n.title, body: n.body, lang: n.lang, dir: n.lang === "ar" ? "rtl" : "ltr", tag: `study-${n.kind}`, url: "/" });
       try {
         // A reminder is only useful around its time, so the push service drops it after an hour.
-        await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload,
-          { vapidDetails: { subject, publicKey: k.vapid_public, privateKey: k.vapid_private }, TTL: n.kind === "missed" ? 14400 : Math.max(Number(n.kind) * 60, 300) || 300, urgency: "high", timeout: 10000 });
+        // The library encrypts and signs; the platform's own fetch sends (Node's https module is restricted here).
+        const r = webpush.generateRequestDetails({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload,
+          { vapidDetails: { subject, publicKey: k.vapid_public, privateKey: k.vapid_private }, TTL: n.kind === "missed" ? 14400 : Math.max(Number(n.kind) * 60, 300), urgency: "high" });
+        const res = await fetch(r.endpoint, { method: "POST", headers: r.headers as Record<string, string>, body: new Uint8Array(r.body as Uint8Array), signal: AbortSignal.timeout(10000) });
+        if (!res.ok) throw Object.assign(new Error((await res.text()).slice(0, 150)), { statusCode: res.status });
+        await res.body?.cancel();
         sent++;
       } catch (e) {
         const status = (e as { statusCode?: number }).statusCode;

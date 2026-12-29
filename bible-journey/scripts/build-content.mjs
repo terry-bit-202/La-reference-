@@ -75,7 +75,7 @@ for (const block of files('exams').split(/^=/m).slice(1)) {
     const [body, why] = m[3].split('>>').map((x) => x.trim()), [q, keys, need_, model] = body.split('|').map((x) => x.trim());
     const keywords = (keys ?? '').split('/').map((x) => x.split(',').map((y) => y.trim()).filter(Boolean));
     need(why && model && +need_ >= 1 && +need_ <= keywords.length, `${at}: incomplete short answer "${q}"`);
-    const low = (model ?? '').toLowerCase(); need(keywords.filter((k) => k.some((w) => low.includes(w.toLowerCase()))).length >= +need_, `${at}: the example answer would not pass: "${q}"`);
+    const low = ' ' + (model ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' '); need(keywords.filter((k) => k.some((w) => low.includes(' ' + w.toLowerCase()))).length >= +need_, `${at}: the example answer would not pass: "${q}"`);
     return { ...base, type: 'short', q, keywords, need: +need_, model, why };
   });
   const t = exams[id].map((q) => q.type), c = new Set(exams[id].map((q) => q.cat));

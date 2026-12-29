@@ -68,7 +68,7 @@ TK: Samson was strong but often lacked self-control. | T >> His story shows that
 TM: Everything the people in Judges do is an example for us to follow. | F >> The book honestly describes much that is wrong.
 QA: You feel weak, like Gideon. What is true? | God can use weak people who trust him | God uses only strong people | You must first become famous | You should hide >> See Judges 6:14-16.
 SM: With what sentence does the book describe the disorder of that time? | everyone,every man,each/right,own eyes | 2 | There was no king, and everyone did what was right in his own eyes. >> See Judges 21:25.
-SA: Why did the generation after Joshua turn away from God, and what can we do so that this does not happen again? | not know,know,forgot,told,tell,teach,pass,children,story | 1 | They did not know the Lord or what he had done, so we should teach the next generation. >> See Judges 2:10.
+SA: Why did the generation after Joshua turn away from God, and what can we do so that this does not happen again? | did not know,did not teach,forgot,told,tell,teach,pass,children,story | 1 | They did not know the Lord or what he had done, so we should teach the next generation. >> See Judges 2:10.
 =RUT
 QP: From which people did Ruth come? | Moab | Egypt | Philistia | Assyria >> See Ruth 1:4.
 QP: Who was Ruth’s mother-in-law? | Naomi | Orpah | Hannah | Sarah >> See Ruth 1.
@@ -242,8 +242,8 @@ QM: Where will God write his law in the new covenant? | On the heart | On stone 
 TK: Jeremiah 29:11 was first written to people in exile. | T >> See Jeremiah 29:4.
 TM: Having the temple protected the people whatever they did. | F >> See Jeremiah 7:4-11.
 QA: You live in a place that you did not choose. What does Jeremiah 29 advise? | Seek the good of that place and pray for it | Complain every day | Do nothing until you can leave | Fight the neighbours >> See Jeremiah 29:7.
-SM: What is new about the new covenant? | heart,forgive,forgiven,sin,know,within,inside | 1 | God writes his law on our hearts, we know him, and he forgives our sins. >> See Jeremiah 31:33-34.
-SA: What are “broken cisterns” in people’s lives today? | money,success,people,fame,alcohol,phone,power,work,pleasure,idol,things,possessions,drugs,beauty,status | 1 | Money or success, when we trust in them instead of God. >> See Jeremiah 2:13.
+SM: What is new about the new covenant? | heart,forgive,forgiven,sin,within,inside | 1 | God writes his law on our hearts, we know him, and he forgives our sins. >> See Jeremiah 31:33-34.
+SA: What are “broken cisterns” in people’s lives today? | money,success,people,fame,alcohol,phone,power,work,pleasure,idol,possessions,drugs,beauty,status | 1 | Money or success, when we trust in them instead of God. >> See Jeremiah 2:13.
 =LAM
 QP: Who is traditionally named as the writer? | Jeremiah | David | Daniel | Moses >> But the book itself gives no name.
 QP: What is Jerusalem compared with at the beginning? | A lonely widow | A bride | A lion | A ship >> See Lamentations 1:1.
@@ -262,7 +262,7 @@ TK: Ezekiel lived among the exiles in Babylon. | T >> See Ezekiel 1:1.
 TM: Children must be punished for the sins of their parents. | F >> See Ezekiel 18:20.
 QA: You think you can never escape your family’s past. What does Ezekiel 18 say? | Each person can turn to God and live | It is already decided | Only the rich can change | It is better not to try >> See Ezekiel 18:21-32.
 SM: What does God promise in Ezekiel 36:26? | new,heart/spirit,stone,flesh | 2 | He gives us a new heart and a new spirit, and takes away the heart of stone. >> See Ezekiel 36:26.
-SA: Does God want sinners to die? What does he want? | turn,return,repent,live,life,no | 1 | No, he wants them to turn back and live. >> See Ezekiel 18:23,32.
+SA: Does God want sinners to die? What does he want? | turn,return,repent,live,life | 1 | No, he wants them to turn back and live. >> See Ezekiel 18:23,32.
 =DAN
 QP: Who were Daniel’s three friends? | Shadrach, Meshach and Abednego | Peter, James and John | Shem, Ham and Japheth | Eliphaz, Bildad and Zophar >> See Daniel 1:7.
 QP: Which king had to learn humility? | Nebuchadnezzar | Solomon | Josiah | David >> See Daniel 4.

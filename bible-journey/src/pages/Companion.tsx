@@ -21,7 +21,7 @@ const ERR: Record<string, Key> = { ai_not_configured: 'c.off', daily_limit: 'c.l
 export default function Companion() {
   const { t, lang } = useI18n(), { session } = useSession(), [sp] = useSearchParams(), qc = useQueryClient(), toast = useToast();
   const refQ = sp.get('ref'), day = Number(sp.get('day')) || undefined;
-  const [cid, setCid] = useState<string | null>(null), [msgs, setMsgs] = useState<Msg[]>([]), [text, setText] = useState(refQ ? t('c.about', { ref: showRef(refQ, lang).replace(/[\u2066\u2069]/g, '') }) : ''), [live, setLive] = useState<string | null>(null), [err, setErr] = useState<Key | null>(null);
+  const [cid, setCid] = useState<string | null>(null), [msgs, setMsgs] = useState<Msg[]>([]), [text, setText] = useState(refQ ? t('c.about', { ref: showRef(refQ, lang).replace(/[\u2066\u2069]/g, '') }).trim() + ' ' : ''), [live, setLive] = useState<string | null>(null), [err, setErr] = useState<Key | null>(null);
   const abort = useRef<AbortController | null>(null), end = useRef<HTMLDivElement>(null), box = useRef<HTMLTextAreaElement>(null);
   const key = ['conversations', session!.user.id];
   const past = useQuery({ queryKey: key, queryFn: async () => ok(db.from('conversations').select('id, title, updated_at').order('updated_at', { ascending: false }).limit(50)) as Promise<{ id: string; title: string }[]> });
