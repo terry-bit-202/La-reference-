@@ -23,3 +23,15 @@ test('curriculum: 180 lessons, 66 examinations, every chapter', () => {
   const o = execFileSync('node', [root + 'scripts/build-content.mjs'], { encoding: 'utf8' });
   assert.match(o, /^180 lessons, 66 examinations .* All 1189 chapters covered/);
 });
+test('every Bible has all chapters and verses, a licence, and no notes inside the text', () => {
+  const counts = read('content/versecounts.json');
+  for (const t of read('public/bible/index.json')) {
+    assert.ok(t.license, t.id);
+    for (const b in counts) read(`public/bible/${t.id}/${b}.json`).forEach((c, i, all) => {
+      assert.equal(all.length, counts[b].length, `${t.id} ${b}`);
+      const known = b === '3JN' || (t.id === 'web' && b === 'ROM'); // older differences in where a few verses stand
+      if (!known) assert.equal(c.length, counts[b][i], `${t.id} ${b} ${i + 1}`);
+      for (const v of c) assert.doesNotMatch(v, /\d+:\d+|cf\./, `${t.id} ${b} ${i + 1}`);
+    });
+  }
+});

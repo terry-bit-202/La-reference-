@@ -30,6 +30,13 @@ reading, administration, and study reminders.
 | English | World English Bible; King James Version | Public domain |
 | German | Luther 1912 | Public domain |
 | Arabic | Van Dyck | Public domain |
-| French, Kiswahili, Kirundi, Kinyarwanda | **None yet.** The English text is shown | Needs a freely licensed text or written permission, for example from the Bible Society |
+| French | Louis Segond 1910 | Public domain |
+| Kiswahili | Biblica Toleo Wazi Neno | CC BY-SA 4.0 (credit shown under Help) |
+| Kirundi | Open Kirundi Contemporary Bible (Biblica) | CC BY-SA 4.0 (credit shown under Help) |
+| Kinyarwanda | **None yet.** French is offered first, and the learner can choose another | Needs written permission, for example from the Bible Society of Rwanda |
+
+The French, Kiswahili and Kirundi texts came from bible.helloao.org, and the licences above are the ones that library states.
+Before a public launch, confirm the two Biblica licences on Biblica's own pages.
+The verses were compared with the lesson numbering by program. In French, 14 study headings that had slipped into verses were removed.
 
 Modern translations are copyrighted. Add one only with written permission from its publisher.

@@ -1,6 +1,9 @@
 [
-  {"id":"web","name":"World English Bible","short":"WEB","lang":"en","dir":"ltr","license":"Public domain"},
-  {"id":"kjv","name":"King James Version (1769)","short":"KJV","lang":"en","dir":"ltr","license":"Public domain (Crown patent applies to printing in the United Kingdom)"},
-  {"id":"lut","name":"Luther 1912","short":"LUT","lang":"de","dir":"ltr","license":"Public domain (CC0)"},
-  {"id":"svd","name":"الترجمة العربية: فان دايك (1865)","short":"SVD","lang":"ar","dir":"rtl","license":"Public domain"}
+  {"id": "web", "name": "World English Bible", "short": "WEB", "lang": "en", "dir": "ltr", "license": "Public domain"},
+  {"id": "kjv", "name": "King James Version (1769)", "short": "KJV", "lang": "en", "dir": "ltr", "license": "Public domain (Crown patent applies to printing in the United Kingdom)"},
+  {"id": "lut", "name": "Luther 1912", "short": "LUT", "lang": "de", "dir": "ltr", "license": "Public domain (CC0)"},
+  {"id": "svd", "name": "الترجمة العربية: فان دايك (1865)", "short": "SVD", "lang": "ar", "dir": "rtl", "license": "Public domain"},
+  {"id": "lsg", "name": "Louis Segond 1910", "short": "LSG", "lang": "fr", "dir": "ltr", "license": "Public domain"},
+  {"id": "swh", "name": "Biblica® Toleo Wazi Neno: Bibilia Takatifu™", "short": "NENO", "lang": "sw", "dir": "ltr", "license": "Published by Biblica, Inc. under the Creative Commons Attribution-ShareAlike 4.0 licence (creativecommons.org/licenses/by-sa/4.0). Text unchanged; footnotes and headings are not shown"},
+  {"id": "run", "name": "Bibiliya (Open Kirundi Contemporary Bible)", "short": "KCB", "lang": "rn", "dir": "ltr", "license": "Published by Biblica, Inc. under the Creative Commons Attribution-ShareAlike 4.0 licence (creativecommons.org/licenses/by-sa/4.0). Text unchanged; footnotes and headings are not shown"}
 ]
